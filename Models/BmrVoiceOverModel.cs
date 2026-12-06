@@ -1,17 +1,16 @@
 using System;
 using System.Collections.Generic;
 using BanditMilitiasRedux.Core;
-using HarmonyLib;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.GameComponents;
+using TaleWorlds.CampaignSystem.ComponentInterfaces;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace BanditMilitiasRedux.Patches;
+namespace BanditMilitiasRedux.Models;
 
-// BMR-FEATURE: Militia leaders use bandit voice lines; female leaders keep female lines | gate: setting:CheckVoiceGender | Postfix: replaces the path vanilla picked
-[HarmonyPatch(typeof(DefaultVoiceOverModel), "GetSoundPathForCharacter")]
-internal class DefaultVoiceOverModelPatch
+// BMR-FEATURE: Militia leaders use bandit voice lines; female leaders keep female lines | gate: setting:CheckVoiceGender | Wrapper: wraps the active VoiceOverModel (Default, Story Mode, War Sails or another mod's); replaces BaseModel's path for militia leaders
+internal class BmrVoiceOverModel : VoiceOverModel
 {
     private const string FemaleVoiceMarker = "_female";
     private const string FallbackVoiceCulture = "looters";
@@ -22,18 +21,15 @@ internal class DefaultVoiceOverModelPatch
     private static readonly List<string> Candidates = [];
     private static readonly char[] PathSeparators = ['\\', '/'];
 
-    internal static void Postfix(CharacterObject character, VoiceObject voiceObject, ref string __result)
+    public override string GetSoundPathForCharacter(CharacterObject character, VoiceObject voiceObject)
     {
+        string result = BaseModel.GetSoundPathForCharacter(character, voiceObject);
         if (character is null || voiceObject?.VoicePaths is null || !character.IsBanditMilitiaCharacterObject())
-            return;
+            return result;
 
+        // No vanilla female bandit lines exist; keep the gender guard until we ship our own.
         if (character.IsFemale)
-        {
-            // No vanilla female bandit lines exist; keep the gender guard until we ship our own.
-            if (ModSettings.CheckVoiceGender && __result?.Contains(FemaleVoiceMarker) != true)
-                __result = "";
-            return;
-        }
+            return ModSettings.CheckVoiceGender && result?.Contains(FemaleVoiceMarker) != true ? "" : result;
 
         string? culture = character.HeroObject?.Clan?.Culture?.StringId;
         Candidates.Clear();
@@ -42,11 +38,14 @@ internal class DefaultVoiceOverModelPatch
         if (Candidates.Count == 0 && culture != FallbackVoiceCulture)
             AddBanditVoiceMatches(voiceObject.VoicePaths, FallbackVoiceCulture, Candidates);
         if (Candidates.Count == 0)
-            return;
+            return result;
 
         string path = Candidates[character.HeroObject?.RandomInt(Candidates.Count) ?? 0].Replace(PlatformToken, PlatformName);
-        __result = path.EndsWith(SoundExtension, StringComparison.OrdinalIgnoreCase) ? path : path + SoundExtension;
+        return path.EndsWith(SoundExtension, StringComparison.OrdinalIgnoreCase) ? path : path + SoundExtension;
     }
+
+    public override string GetAccentClass(CultureObject culture, bool isHighClass)
+        => BaseModel.GetAccentClass(culture, isHighClass);
 
     // Legacy bandit lines: "{culture}_NN_token", e.g. "looters_01_greeting".
     private static void AddBanditVoiceMatches(MBReadOnlyList<string> paths, string culture, List<string> result)

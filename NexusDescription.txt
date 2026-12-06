@@ -90,7 +90,7 @@ Can be added [color=#93c47d]anytime[/color]. To remove it, press [color=#f1c232]
 Uses Harmony patches for bandit AI, map visuals, prisoners and the encyclopedia; everything else uses campaign events.
 If it loads after Calradia Expanded Kingdoms, [color=#ffd966]Random Banners[/color] is turned off automatically.
 Works with: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]Adjustable Bandits (War Sails)[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10304]Jomsborg Pirates For Warsails DLC[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2969]Fourberie (Cunning)[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3242]Serve as Soldier[/url] (1.4.7 or newer: its bait-run bandit party is left alone).
-[color=#e06666]Possibly not compatible with:[/color] [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4177]Bandit_Nation[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2907]Realm of Thrones[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8417]Shokuho[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2304]The Original Player Switcher[/url] (Bandit Militia parties are [color=#e06666]not meant to be controlled[/color]).
+[color=#e06666]Possibly not compatible with: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4177]Bandit_Nation[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2907]Realm of Thrones[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8417]Shokuho[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2304]The Original Player Switcher[/url] (Bandit Militia parties are [color=#e06666]not meant to be controlled[/color]).
 
 [color=#ffff00][size=4]Requirements[/size][/color]
 [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
@@ -115,8 +115,8 @@ Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/colo
 [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
 Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
-[color=#a4c2f4]Source On GitHub:[/color] [url=https://github.com/tadastalalas/BanditMilitiasRedux]https://github.com/tadastalalas/BanditMilitiasRedux[/url]
-[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous:[/color] [url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
-[color=#a4c2f4]Comprehensive Bannerlord Modding Guide:[/color] [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
-[color=#a4c2f4]Other Mods:[/color] [url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
-[color=#a4c2f4]Support Me On:[/color] [url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url] [color=#a4c2f4]or[/color] [url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/BanditMilitiasRedux]https://github.com/tadastalalas/BanditMilitiasRedux[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On: [/color][url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url][color=#a4c2f4] or [/color][url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

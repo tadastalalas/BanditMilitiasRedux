@@ -1,4 +1,11 @@
+BMR v1.5.7.4 :
+
+- With "Logging for debugging" on, the log now records how a Bandit Militia lost its leader and lists militias that keep roaming without one.
+- Fixed Bandit Militias losing their leader to a swap the game makes when the leader is a weak fighter. The militia could be left without a leader, and the bmr.stats warning "hero(es) on the waiting list are in a party" appeared.
+- Better compatibility with mods that change troop upgrades or character voices: Bandit Militias keep upgrading their troops and their leaders keep their bandit voice lines.
+
 BMR v1.5.7.3 :
+
 - Militia leaders now grow stronger by winning: each won battle gives skill experience in Leadership, Tactics, Riding or Athletics and their weapon skills (more against stronger enemies), a focus point every 7 wins and an attribute point every 14 wins. New setting: Militia Leader XP per Win.
 - New setting Militia Hero XP Multiplier (default 1.5): militia heroes gain more skill experience from everything they do.
 - Militia leaders now earn epithets only from victories, no longer just from surviving long enough. Leaders who had an epithet only from their age lose it.
@@ -9,9 +16,11 @@ BMR v1.5.7.3 :
 - Added the bmr.settings console command: lists every mod setting and marks the ones changed from the default.
 
 BMR v1.5.7.2 :
+
 - Fixed a crash on the campaign map after loading a save while already playing another one, without restarting the game.
 
 BMR v1.5.7.1 :
+
 - Fixed bounties being paid twice and militia leaders' wins and defeats being counted twice after loading a second save without restarting the game.
 - Fixed Bandit Militias splitting or training in the middle of a battle.
 - Fixed being set free when the Bandit Militia holding you prisoner merged or split. It no longer merges or splits while you are its prisoner.
@@ -29,6 +38,7 @@ BMR v1.5.7.1 :
 	It no longer removes bandit heroes added by other mods.
 
 BMR v1.5.7.0 :
+
 - Added support for game version 1.5.7. Game versions 1.4.8 and 1.4.7 are still supported.
 	Version numbers now follow the game version: v1.5.7.0 is the update after v4.11.0.
 - Mod Configuration Menu is now optional. Without it, change the settings in Modules\BanditMilitiasRedux\ModConfiguration.xml.
@@ -40,12 +50,14 @@ BMR v1.5.7.0 :
 - Fixed she/he and her/his being wrong in the militia leader encyclopedia text.
 
 BMR v4.11.0 :
+
 [Preparation for Serve as Soldier 1.4.7 update]
 - Compatibility: Serve as Soldier's bait-run bandit party is no longer re-ordered, merged or split by BMR while SaS controls it.
 	Needs a Serve as Soldier version 1.4.7 with ServeAsSoldier.Compat.SaSPublicApi. Without it nothing changes.
 - Save compatibility: no change.
 
 BMR v4.10.0 :
+
 - Changed Bandit Militia patrols to stay near home.
 	Home is the nearest active hideout of the militia's own bandit culture (e.g. forest bandits), else its home settlement, else where it stands.
 	Patrol villages are picked around home and re-picked every 3 days. If none is within 200, the search widens to 400.
@@ -64,6 +76,7 @@ BMR v4.10.0 :
 - Save compatibility: no change. All new tracking is in memory only.
 
 BMR v4.9.0 :
+
 - Re-added Militia Map Markers: Bandit Militias show a banner tracker on the map like your own parties and armies.
 	New settings under UI & Notifications: Militia Map Markers (on) and Minimum BM Size To Track (50).
 - Changed avoidance decay: each Bandit Militia now forgets avoidance once per week, regardless of the pillaging setting.

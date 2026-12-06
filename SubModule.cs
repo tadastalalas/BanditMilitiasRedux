@@ -6,6 +6,7 @@ using BanditMilitiasRedux.Core;
 using BanditMilitiasRedux.Data;
 using BanditMilitiasRedux.Diagnostics;
 using BanditMilitiasRedux.Managers;
+using BanditMilitiasRedux.Models;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.GameState;
@@ -75,6 +76,8 @@ public class SubModule : MBSubModuleBase
             gameStarter.AddBehavior(new NotorietyBehavior());
             gameStarter.AddBehavior(new DialogsBehavior());
             gameStarter.AddBehavior(new HeroDefectionBehavior());
+            gameStarter.AddModel(new BmrPartyTroopUpgradeModel());
+            gameStarter.AddModel(new BmrVoiceOverModel());
         }
 
         ModSettings.Changed -= OnSettingsChanged;

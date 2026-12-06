@@ -97,6 +97,8 @@ internal static class BanditMilitiaManager
 
         // The leader leaves both old parties before he joins the new one: a removed party takes every hero it
         // still lists out of his current party, and the new militia would lose its leader.
+        LeaderlessLog.BeginRebuild(mergeInitiatorParty, LeaderlessLog.MergeSource);
+        LeaderlessLog.BeginRebuild(mergeTargetParty, LeaderlessLog.MergeSource);
         RemoveHeroFromRoster(mergeInitiatorParty.MemberRoster, newLeader);
         RemoveHeroFromRoster(mergeTargetParty.MemberRoster, newLeader);
 
@@ -123,6 +125,8 @@ internal static class BanditMilitiaManager
 
         Helper.TryTrashMobilePartySafelyReservingBanditLeader(mergeInitiatorParty);
         Helper.TryTrashMobilePartySafelyReservingBanditLeader(mergeTargetParty);
+        LeaderlessLog.EndReplaced(mergeInitiatorParty);
+        LeaderlessLog.EndReplaced(mergeTargetParty);
     }
 
     private static TroopRoster[] MergeRosters(MobileParty sourceParty, MobileParty targetParty)
@@ -191,9 +195,11 @@ internal static class BanditMilitiaManager
     private static void InitializeMilitiaParty(MobileParty newBanditMilitiaParty, Hero newLeader,
         TroopRoster[] mergedRoster, CampaignVec2 position)
     {
+        LeaderlessLog.BeginRebuild(newBanditMilitiaParty, LeaderlessLog.NewMilitiaSetup);
         newBanditMilitiaParty.InitializeMobilePartyAtPosition(mergedRoster[0], mergedRoster[1], position);
         newBanditMilitiaParty.ChangePartyLeader(newLeader);
         EnsureLeaderAttached(newBanditMilitiaParty, newLeader);
+        LeaderlessLog.EndSetup(newBanditMilitiaParty);
         ReusableHeroesBehavior.RemoveHeroFromTheWaitingDictionary(newLeader);
         ConfigureGoldAndMounts(newBanditMilitiaParty);
         TrainBanditMilitiaParty(newBanditMilitiaParty);
@@ -542,6 +548,7 @@ internal static class BanditMilitiaManager
         // The second leader joins through his own new party, never as a plain member.
         otherHeroes.Remove(partyLeaderTwo);
 
+        LeaderlessLog.BeginRebuild(mobilePartyToSplit, LeaderlessLog.SplitSource);
         SplitRosters(mobilePartyToSplit, troopRosterOne, troopRosterTwo, prisonerRosterOne, prisonerRosterTwo, itemRosterOne, itemRosterTwo);
         // A leader is never a prisoner of the new parties (hero prisoners all go to the first one).
         RemoveHeroFromRoster(prisonerRosterOne, partyLeaderOne);
@@ -656,6 +663,7 @@ internal static class BanditMilitiaManager
         BmrCounters.MilitiasSplit++;
 
         Helper.TryTrashMobilePartySafelyReservingBanditLeader(mobilePartyToSplit);
+        LeaderlessLog.EndReplaced(mobilePartyToSplit);
     }
 
     // Hot path (AI tick): no LINQ, no allocations.

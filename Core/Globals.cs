@@ -51,6 +51,12 @@ internal static class Globals
     internal static readonly Dictionary<MobileParty, CampaignTime> IdleRetryTimes = [];
     internal static readonly List<Settlement> RaidTargetRejectBuffer = new(Balance.RaidTargetAttempts);
 
+    // Leaderless militia log (LeaderlessLog): parties whose roster the mod rebuilds right now (value: role),
+    // the last leader loss per militia (filled only while logging is on), militias the checks already reported.
+    internal static readonly Dictionary<MobileParty, string> MilitiaRosterRebuilds = [];
+    internal static readonly Dictionary<MobileParty, string> LeaderLossRecords = [];
+    internal static readonly HashSet<MobileParty> LeaderIssueReported = [];
+
     internal static CultureObject? BlackFlag;
 
     internal static void ClearGlobals()
@@ -63,6 +69,9 @@ internal static class Globals
         IdleRetryTimes.Clear();
         RaidTargetRejectBuffer.Clear();
         DeferredTrashParties.Clear();
+        MilitiaRosterRebuilds.Clear();
+        LeaderLossRecords.Clear();
+        LeaderIssueReported.Clear();
         PartyImageMap = [];
         Recruits = [];
         RaidCap = 0;

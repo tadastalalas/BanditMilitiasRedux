@@ -32,6 +32,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTickEvent);
         CampaignEvents.MobilePartyCreated.AddNonSerializedListener(this, OnMobilePartyCreated);
         CampaignEvents.VillageStateChanged.AddNonSerializedListener(this, OnVillageStateChanged);
+        CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => LeaderlessLog.CheckAll(LeaderlessLog.LoadCheck));
     }
 
     // Keys: "Heroes".
@@ -90,6 +91,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
 
     private static void OnMobilePartyDestroyed(MobileParty destroyedMobileParty, PartyBase? destroyer)
     {
+        LeaderlessLog.Forget(destroyedMobileParty);
         if (destroyedMobileParty.IsBanditMilitiaParty())
         {
             StuckTracker.Remove(destroyedMobileParty);
@@ -123,6 +125,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
 
         BanditMilitiaManager.TrySplitBanditMilitiaParty(mobileParty);
         MilitiaTrackerManager.Refresh(mobileParty);
+        LeaderlessLog.Check(mobileParty, LeaderlessLog.DailyCheck);
 
         PowerCalculationManager.DoPowerCalculations();
     }

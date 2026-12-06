@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using BanditMilitiasRedux.Behaviors;
 using BanditMilitiasRedux.Core;
+using BanditMilitiasRedux.Diagnostics;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Party.PartyComponents;
@@ -59,7 +60,10 @@ public class BanditMilitiaPartyComponent : WarPartyComponent
 
     protected override void OnChangePartyLeader(Hero newLeader)
     {
+        Hero oldLeader = _leader;
         _leader = newLeader;
+        if (BmrLog.IsDebugEnabled && oldLeader != newLeader)
+            LeaderlessLog.LeaderChanged(MobileParty, oldLeader, newLeader);
         ClearCachedName();
         if (newLeader is not null)
             ChangePartyOwner(newLeader);
