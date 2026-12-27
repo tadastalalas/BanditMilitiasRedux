@@ -68,6 +68,22 @@ internal static class BanditHeroCreator
         return template is null ? null : HeroCreator.CreateSpecialHero(template, bornSettlement, heroClan);
     }
 
+    // Saves from before v1.5.7.5 can hold militia heroes of age 0 (seen with the campaign option Birth & Death off).
+    internal static void RepairUnderageHeroes()
+    {
+        int comesOfAge = Campaign.Current.Models.AgeModel.HeroComesOfAge;
+        for (int i = 0; i < AllAliveBanditMilitiaHeroes.Count; i++)
+        {
+            Hero hero = AllAliveBanditMilitiaHeroes[i];
+            if (hero is not { IsAlive: true } || hero.Age >= comesOfAge)
+                continue;
+
+            hero.SetBirthDay(HeroHelper.GetRandomBirthDayForAge(comesOfAge + MBRandom.RandomInt(Balance.RepairedLeaderAgeSpread)));
+            if (BmrLog.IsDebugEnabled)
+                BmrLog.Debug($"BMR-AGE-REPAIRED: {hero.Name} ({hero.StringId}) is now {(int)hero.Age}");
+        }
+    }
+
     private static CharacterObject? SelectWeightedTemplate(Settlement bornSettlement)
     {
         bool isFemale = PickGender();

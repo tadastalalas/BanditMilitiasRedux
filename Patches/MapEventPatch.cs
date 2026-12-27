@@ -101,7 +101,8 @@ internal class MapEventCalculateAndCommitMapEventResultsPatch
                 defeatedLeader!.IsKnownToPlayer = true;
                 GrantDefeatBounty(defeatedLeader, banditMilitiaParty.Party.EstimatedStrength);
 
-                if (!TryQueuePlayerCaptureConversation(__instance, defeatedLeader))
+                // A leader killed in the battle stays in his party: vanilla kills him there when the battle is cleaned up.
+                if (!defeatedLeader.IsKilledInBattle() && !TryQueuePlayerCaptureConversation(__instance, defeatedLeader))
                     TakePrisonerAction.Apply(PartyBase.MainParty, defeatedLeader);
 
                 if (Hero.MainHero?.PartyBelongedToAsPrisoner?.MobileParty != banditMilitiaParty)

@@ -511,7 +511,7 @@ internal static class BanditMilitiaManager
     {
         if (MilitiaPowerPercent > ModSettings.GlobalPowerPercent || mobilePartyToSplit.Party.MemberRoster.TotalManCount / Balance.SplitPartsCount < ModSettings.MinPartySize || mobilePartyToSplit.IsTooBusyToGrowOrSplit())
             return;
-        if (SaSCompat.IsReservedBySaS(mobilePartyToSplit) || mobilePartyToSplit.IsHoldingPlayerPrisoner())
+        if (SaSCompat.IsReservedBySaS(mobilePartyToSplit) || mobilePartyToSplit.IsHoldingPlayerPrisoner() || mobilePartyToSplit.IsWaitingForRemoval())
             return;
 
         // "Merge/Split Cooldown" also holds back the next split.
@@ -669,7 +669,7 @@ internal static class BanditMilitiaManager
     // Hot path (AI tick): no LINQ, no allocations.
     internal static void Think(MobileParty banditMilitiaParty)
     {
-        if (banditMilitiaParty?.Ai is null || banditMilitiaParty.Ai.IsDisabled || banditMilitiaParty.Ai.DoNotMakeNewDecisions)
+        if (banditMilitiaParty?.Ai is null || banditMilitiaParty.Ai.IsDisabled || banditMilitiaParty.Ai.DoNotMakeNewDecisions || banditMilitiaParty.IsWaitingForRemoval())
             return;
 
         switch (banditMilitiaParty.DefaultBehavior)
@@ -1114,6 +1114,7 @@ internal static class BanditMilitiaManager
         mobileParty is { IsBandit: true, CurrentSettlement: null, MapEvent: null }
         && mobileParty.Party.MemberRoster.TotalManCount > ModSettings.MergeableSize
         && !mobileParty.IsUsedByAQuest()
+        && !mobileParty.IsWaitingForRemoval()
         && !IsVerbotenParty(mobileParty.StringId);
 
     // Hot path (AI ticks): plain loop, ordinal compare.

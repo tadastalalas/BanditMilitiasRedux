@@ -72,6 +72,7 @@ internal static class Balance
     internal const int NameGenerationMaxAttempts = 200;
     internal const float LeaderPowerVariationMax = 20f; // Slight power variation added on creation (0 to this).
     internal const int LeaderStartingLeadershipXp = 150;
+    internal const int RepairedLeaderAgeSpread = 30; // Repaired leaders are 18 to 18 + this, like vanilla's new heroes.
     internal const int StartingGrainMin = 15;
     internal const int StartingGrainMax = 30;
     internal const int BannerCacheSize = 5000;

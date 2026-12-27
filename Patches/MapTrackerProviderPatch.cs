@@ -1,5 +1,5 @@
 #if LOWER_THAN_1_5
-// v1.4.7 / v1.4.8 only. v1.5.7 removed MapTrackerProvider; see MapTrackerManagerPatch.
+// v1.4.8 only. v1.5.7 removed MapTrackerProvider; see MapTrackerManagerPatch.
 using BanditMilitiasRedux.Managers;
 using HarmonyLib;
 using SandBox.ViewModelCollection.Map.Tracker;

@@ -10,6 +10,7 @@ using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Conversation;
+using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.GameMenus;
 using TaleWorlds.CampaignSystem.Map;
 using TaleWorlds.CampaignSystem.MapEvents;
@@ -86,7 +87,9 @@ internal static class Helper
         if (mobileParty is null || !mobileParty.IsActive)
             return;
 
-        if (mobileParty.MapEvent is { IsFinalized: false })
+        // Never remove a party that is still listed in a battle, not even a finalized one: vanilla's OnMapEventEnded listeners
+        // still move the parties of a retreating side, which puts a removed party back on the map without a clan.
+        if (mobileParty.MapEvent is not null)
         {
             if (!DeferredTrashParties.Contains(mobileParty))
                 DeferredTrashParties.Add(mobileParty);
@@ -99,6 +102,7 @@ internal static class Helper
         DestroyPartyAction.Apply(null, mobileParty);
     }
 
+    // Called on the hourly tick and before a save (the list is not saved), never from inside a battle's end.
     internal static void DrainDeferredTrashParties()
     {
         for (int i = DeferredTrashParties.Count - 1; i >= 0; i--)
@@ -111,10 +115,15 @@ internal static class Helper
                 continue;
             }
 
-            if (party.MapEvent is { IsFinalized: false })
+            if (party.MapEvent is not null || PlayerEncounter.EncounteredMobileParty == party)
                 continue;
 
             DeferredTrashParties.RemoveAt(i);
+
+            // It captured the player after its defeat: removing it would free him.
+            if (party.IsHoldingPlayerPrisoner())
+                continue;
+
             TryTrashMobilePartySafelyReservingBanditLeader(party);
         }
     }
@@ -331,8 +340,9 @@ internal static class Helper
         Looters = Clan.BanditFactions.First(c => c.StringId == Balance.LootersClanId);
         Hideouts = Settlement.All.WhereQ(s => s.IsHideout).ToListQ();
         RaidCap = CalculateRaidCap();
+        // Originals only: CharacterObject.All also lists the copies made for existing militia heroes, and a copy loses its age on load.
         HeroTemplates = CharacterObject.All
-            .WhereQ(c => c.Occupation is Occupation.Bandit)
+            .WhereQ(c => c.Occupation is Occupation.Bandit && c.IsOriginalCharacter)
             .WhereQ(c => !c.StringId.Contains(QuestIdPart) && !c.StringId.Contains(RadagosIdPart))
             .ToListQ();
 

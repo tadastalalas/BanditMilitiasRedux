@@ -28,11 +28,17 @@ public class MilitiaBehavior : CampaignBehaviorBase
         CampaignEvents.MobilePartyDestroyed.AddNonSerializedListener(this, OnMobilePartyDestroyed);
         CampaignEvents.DailyTickPartyEvent.AddNonSerializedListener(this, OnDailyTickPartyEvent);
         CampaignEvents.TickPartialHourlyAiEvent.AddNonSerializedListener(this, OnTickPartialHourlyAiEvent);
-        CampaignEvents.MapEventEnded.AddNonSerializedListener(this, OnMapEventEnded);
-        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTickEvent);
+        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, DrainDeferredTrashParties);
+        CampaignEvents.OnBeforeSaveEvent.AddNonSerializedListener(this, DrainDeferredTrashParties);
         CampaignEvents.MobilePartyCreated.AddNonSerializedListener(this, OnMobilePartyCreated);
         CampaignEvents.VillageStateChanged.AddNonSerializedListener(this, OnVillageStateChanged);
-        CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => LeaderlessLog.CheckAll(LeaderlessLog.LoadCheck));
+        CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, _ => OnSessionLaunched());
+    }
+
+    private static void OnSessionLaunched()
+    {
+        BanditHeroCreator.RepairUnderageHeroes();
+        LeaderlessLog.CheckAll(LeaderlessLog.LoadCheck);
     }
 
     // Keys: "Heroes".
@@ -140,7 +146,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
         if (!isMilitia && !BanditMilitiaManager.IsAvailableBanditParty(banditMilitiaParty))
             return;
 
-        if (banditMilitiaParty.MapEvent is not null)
+        if (banditMilitiaParty.MapEvent is not null || banditMilitiaParty.IsWaitingForRemoval())
             return;
 
         if (banditMilitiaParty.IsUsedByAQuest()) // Can bandit militia party be used by quests at all?
@@ -191,14 +197,6 @@ public class MilitiaBehavior : CampaignBehaviorBase
             return;
 
         BanditMilitiaManager.TryFindAndMergeNearbyBandits(banditMilitiaParty, currentMilitiaPartyPosition, timeNow, cooldownToMergeOrSplit);
-    }
-
-    private static void OnMapEventEnded(MapEvent mapEvent) => DrainDeferredTrashParties();
-
-    private static void OnHourlyTickEvent()
-    {
-        if (DeferredTrashParties.Count > 0)
-            DrainDeferredTrashParties();
     }
 
     private static void OnMobilePartyCreated(MobileParty party)

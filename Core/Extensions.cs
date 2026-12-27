@@ -1,6 +1,7 @@
 using BanditMilitiasRedux.Data;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.CampaignSystem.Party;
 
 namespace BanditMilitiasRedux.Core;
@@ -30,6 +31,14 @@ internal static class Extensions
     // Merging or splitting removes the old party, and vanilla frees the player when his captor party is removed.
     internal static bool IsHoldingPlayerPrisoner(this MobileParty mobileParty) =>
         Hero.MainHero?.PartyBelongedToAsPrisoner == mobileParty.Party;
+
+    // Defeated, but still on the map until Helper.DrainDeferredTrashParties removes it. Hot path: the list is nearly always empty.
+    internal static bool IsWaitingForRemoval(this MobileParty mobileParty) =>
+        Globals.DeferredTrashParties.Count > 0 && Globals.DeferredTrashParties.Contains(mobileParty);
+
+    // Killed in a battle that is not cleaned up yet: IsAlive stays true until vanilla's MapEventSide.HandleMapEventEnd.
+    internal static bool IsKilledInBattle(this Hero hero) =>
+        hero is { IsAlive: true, DeathMark: KillCharacterAction.KillCharacterActionDetail.DiedInBattle };
 
     internal static bool IsBanditMilitiaParty(this MobileParty mobileParty) => mobileParty?.PartyComponent is BanditMilitiaPartyComponent;
     internal static bool IsBanditMilitiaHero(this Hero hero) => Globals.AllAliveBanditMilitiaHeroes.Contains(hero);

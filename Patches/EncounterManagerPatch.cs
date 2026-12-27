@@ -1,3 +1,4 @@
+using BanditMilitiasRedux.Core;
 using BanditMilitiasRedux.Managers;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
@@ -19,6 +20,10 @@ internal class EncounterManagerPatch
 
         if (!BanditMilitiaManager.CanMobilePartiesMerge(attacker, defender))
             return true;
+
+        // A defeated militia does not merge, and vanilla would start a battle between two friendly bandit clans.
+        if (attacker.IsWaitingForRemoval() || defender.IsWaitingForRemoval())
+            return false;
 
         if (BanditMilitiaManager.IfEngagedByThePlayer(attacker, defender))
             return true;

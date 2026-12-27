@@ -1,8 +1,8 @@
 [center][size=4]Nearby bandits band together under a [color=#93c47d]bandit hero[/color] and form [color=#93c47d]Bandit Militias[/color] - organized warbands, not disorganized mobs.[/size]
 [size=3]Large militias may [color=#93c47d]split[/color] into two smaller but more dangerous parties. Every merge and split [color=#93c47d]trains[/color] their troops.[/size]
-[i][color=#93c47d]The idea and original code are by [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/users/3261668]johnrambo42[/url][color=#93c47d] ([/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/1768]Bandit Militias[/url][color=#93c47d]), later updated with permission by [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/users/2416904]JungleDruid[/url][color=#93c47d] ([/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7649]Bandit Militias Updated v1.2.12[/url][color=#93c47d]) - this is a revised version, with the author's permission.[/color][/i]
+[i][color=#93c47d]The idea and original code are by [/color][color=#ffff00][url=https://www.nexusmods.com/mountandblade2bannerlord/users/3261668]johnrambo42[/url][/color][color=#93c47d] ([/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/1768]Bandit Militias[/url][color=#93c47d]), later updated with permission by [/color][color=#ffff00][url=https://www.nexusmods.com/mountandblade2bannerlord/users/2416904]JungleDruid[/url][/color][color=#93c47d] ([/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7649]Bandit Militias Updated v1.2.12[/url][color=#93c47d]) - this is a revised version, with the author's permission.[/color][/i]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color]
+[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8.[/size][/color]
 
 [img]https://i.ibb.co/tP8C5W11/Nexus-Desc.jpg[/img]
 
@@ -12,19 +12,81 @@
 
 [img]https://i.ibb.co/tp5RyzB2/Nexus-Desc2.jpg[/img][/center]
 
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   In the unmodded game, bandits are everywhere on the map, but nearly all of them stay small, nameless groups.
+
+[color=#e06666]   Groups of looters ride past each other every day and never join forces.[/color]
+[color=#ea9999]   Nobody leads them. There is no name to remember and no enemy to hunt down.[/color]
+[color=#e06666]   Outside of quests, bandits never raid a village. Only lords do that.[/color]
+[color=#ea9999]   They learn nothing. Wipe out ten of their parties, and the next one treats you as if nothing had happened.[/color]
+
+[color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
+
+   The looters you leave alone today can be part of a warband next week. [color=#93c47d]Its leader has a name, a banner and a story[/color], and he gets more dangerous with every battle he wins.
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
+
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] It is ready to play as it is. The settings are only there if you want to change something.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] But militias and their leaders are saved in it, so [color=#e06666]don't just disable the mod[/color]. Clear its data first with [color=#f1c232]Ctrl+Alt+N[/color], see "Compatibility" below.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony. With War Sails, militias stay on land.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also [color=#e06666]change bandits or replace the whole world[/color] may get in its way, see "Compatibility" below. If you see something strange with another mod, tell me.
+
+[color=#ffff00][size=4]What's new in v1.5.7.5 (since v1.5.7.4)[/size][/color]
+[color=#ffd966]   Militia leaders killed in battle now stay dead, instead of showing up afterwards to be captured or executed. You still get the bounty.[/color]
+[color=#93c47d]   Militia leaders no longer appear as children aged 0 when Birth and Death is disabled. Leaders already affected become adults when you load your save.[/color]
+[color=#ffd966]   Fixed a crash on the campaign map that could happen some time after a militia had fled from a battle.[/color]
+
 [color=#ffff00][size=4]Features[/size][/color]
-[color=#ffd966]Bandit parties of the same clan that meet nearby merge into a Bandit Militia led by a bandit hero.[/color]
-[color=#93c47d]Militia leaders are persistent heroes: they gain power, grow stronger with every victory, earn epithets like "the Bold" or "the Butcher" from their victories, and get their own encyclopedia story.[/color]
-[color=#ffd966]Large militias split into two; militias grow and train over time, up to a global power cap you choose.[/color]
-[color=#93c47d]Militias patrol around their home hideout and raid rich villages nearby.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Each militia remembers the lords who destroyed militias near it and avoids them. Beating a lord lowers that fear; it also fades every week.[/color]
-[color=#93c47d]Defeat a militia leader to collect a bounty, then keep, release or execute your captive.[/color]
-[color=#ffd966]Unique random banners for every militia, on the map and in battle.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Map markers for large militias, like your own parties and armies.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#ffd966]Messages when militias raid your villages.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Just plug and play. No need to change anything for a great experience.[/color]
-[color=#ffd966]Works with or without Mod Configuration Menu.[/color]
-[color=#93c47d]Translations for 12 languages.[/color]
+   Everything here is active from the start. Training, raids, banners, map markers and raid messages can be turned off in the settings.
+   Lines in [color=#f6b26b]orange[/color] are about you.
+
+[color=#6fa8dc][size=3]Bandits join forces[/size][/color]
+[color=#ffd966]   Bandit parties that meet on the map merge into a Bandit Militia, led by a bandit hero.[/color]
+[color=#93c47d]   Militias merge with each other, too. The more powerful leader takes command.[/color]
+[color=#ffd966]   A large militia can split in two, each with its own leader.[/color]
+[color=#93c47d]   Bandits that belong to a quest or to the story are left alone.[/color]
+
+[color=#6fa8dc][size=3]Leaders with a name and a story[/size][/color]
+[color=#ffd966]   Every victory makes a leader stronger: he gains skills, and after enough wins also focus and attribute points.[/color]
+[color=#93c47d]   Victories also earn him an epithet, from "the Brash" and "the Bold" to "the Butcher" and "the Nightmare".[/color]
+[color=#ffd966]   His page in the encyclopedia tells his story.[/color]
+[color=#93c47d]   A leader who escapes or is released can come back with a new militia. A dead one stays dead.[/color]
+
+[color=#6fa8dc][size=3]Allow Pillaging[/size][/color]
+[color=#ffd966]   Militias patrol the villages around their home hideout. The stronger ones also raid villages.[/color]
+[color=#93c47d]   They prefer rich villages that are not too far away.[/color]
+[color=#f6b26b]   Your villages can be next.[/color]
+
+[color=#6fa8dc][size=3]Bounties and captives[/size][/color]
+[color=#f6b26b]   Defeat a militia leader and you collect a bounty: 2000 to 10000 denars and some renown. The stronger his militia, the more you get.[/color]
+[color=#f6b26b]   When you capture him, you decide: keep him, let him go or execute him.[/color]
+[color=#f6b26b]   Nobody gets angry with you for executing a militia leader, and it does not cost you any honor.[/color]
+
+[color=#6fa8dc][size=3]Militias learn whom to fear[/size][/color]
+[color=#ffd966]   When a lord destroys a militia, the other militias nearby remember him and start to avoid him.[/color]
+[color=#93c47d]   They are also less eager to raid the villages of his clan.[/color]
+[color=#ffd966]   The fear fades with time, and faster when they beat him.[/color]
+[color=#f6b26b]   They can learn to fear you, too.[/color]
+
+[color=#6fa8dc][size=3]Enable Militia Training[/size][/color]
+[color=#ffd966]   Leaders train their men: when a militia forms, merges or splits, and on some days in between.[/color]
+[color=#93c47d]   Looters become real recruits, and recruits become better troops.[/color]
+
+[color=#6fa8dc][size=3]Growth with a limit[/size][/color]
+[color=#ffd966]   Militias also gain new men over time.[/color]
+[color=#93c47d]   You choose how strong all militias together can get, so they don't take over the map.[/color]
+
+[color=#6fa8dc][size=3]Random Banners[/size][/color]
+[color=#ffd966]   Militias carry their own random banners, on the map and in battle.[/color]
+
+[color=#6fa8dc][size=3]Militia Map Markers[/size][/color]
+[color=#ffd966]   Large militias get a marker on the map, like your own parties and armies.[/color]
+
+[color=#6fa8dc][size=3]Village Raid Notices[/size][/color]
+[color=#f6b26b]   You get a message when a militia goes for one of your villages.[/color]
+[color=#ffd966]   You also hear about it when a militia has raided a village anywhere else.[/color]
 
 [center][color=#6fa8dc][size=4]Additional languages included (no extra file needed)[/size][/color]
 Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
@@ -32,88 +94,100 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 Want to translate or fix a translation? [color=#93c47d]You have the permission[/color].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
-[color=#6fa8dc]Spawning & Formation[/color]
-[color=#ffd966]Bandit Hero Pool Cap (per clan)[/color] - 1 to 20, default [color=#93c47d]4[/color]
-[color=#ffd966]Minimum Size to Merge[/color] - 1 to 100, default [color=#93c47d]15[/color]
-[color=#ffd966]Daily Split Chance %[/color] - 0 to 100, default [color=#93c47d]5[/color]
-[color=#6fa8dc]Training & Growth[/color]
-[color=#ffd966]Enable Militia Training[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Use Bandit-Only Troop Trees[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Daily Training Chance[/color] - 0 to 100, default [color=#93c47d]10[/color]
-[color=#ffd966]Militia XP Boost[/color] - Off / Normal / Hard / Hardest, default [color=#93c47d]Normal[/color]
-[color=#ffd966]Upgrade % of Troops per Training[/color] - 0 to 100, default [color=#93c47d]25[/color]
-[color=#ffd966]Max Troop Tier from Training[/color] - 1 to 6, default [color=#93c47d]4[/color]
-[color=#ffd966]Growth Chance Percent[/color] - 0 to 100, default [color=#93c47d]50[/color]
-[color=#ffd966]Growth Percent[/color] - 0 to 100, default [color=#93c47d]1[/color]
-[color=#ffd966]Militia Hero XP Multiplier[/color] - 1 to 5, default [color=#93c47d]1.5[/color] (all skill XP militia heroes gain in the game)
-[color=#ffd966]Militia Leader XP per Win[/color] - 0 to 1000, default [color=#93c47d]200[/color] (scaled by enemy strength; a focus point every 7 wins, an attribute point every 14)
-[color=#6fa8dc]Global Power[/color]
-[color=#ffd966]Global Power[/color] - 1 to 100, default [color=#93c47d]20[/color] (militia strength as % of all other parties)
-[color=#ffd966]Bandit Hero Gold Reward[/color] - Low / Normal / Rich / Richest, default [color=#93c47d]Normal[/color]
-[color=#6fa8dc]Behavior & AI[/color]
-[color=#ffd966]Max Stronger Target %[/color] - 0 to 100, default [color=#93c47d]0[/color]
-[color=#ffd966]Ignore Weaker Parties[/color] - 0 to 100, default [color=#93c47d]50[/color]
-[color=#ffd966]Ignore Villagers/Caravans[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Honor XP per Executed BM Leader[/color] - 0 to 1000, default [color=#93c47d]0[/color] (0 = off)
-[color=#ffd966]Allow Pillaging[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Pillaging Chance[/color] - 0 to 100, default [color=#93c47d]1[/color] (rolled every hour, keep it low)
-[color=#ffd966]Raid Cap Scale %[/color] - 10 to 500, default [color=#93c47d]100[/color]
-[color=#6fa8dc]Appearance & Customization[/color]
-[color=#ffd966]Bandit Militia[/color] - party name, default [color=#93c47d]Bandit Militia[/color]
-[color=#ffd966]Leaderless Bandit Militia[/color] - party name without a leader, default [color=#93c47d]Leaderless Bandit Militia[/color]
-[color=#ffd966]Random Banners[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Female Leader Chance %[/color] - 0 to 100, default [color=#93c47d]25[/color]
-[color=#ffd966]Check Voice Gender[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]UI & Notifications[/color]
-[color=#ffd966]Village Raid Notices[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Skip Encounter Conversations[/color] - default [color=#e06666]off[/color]
-[color=#ffd966]Remove prisoner messages[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Militia Map Markers[/color] - default [color=#6aa84f]on[/color]
-[color=#ffd966]Minimum BM Size To Track[/color] - 0 to 500, default [color=#93c47d]50[/color]
-[color=#6fa8dc]Advanced[/color]
-[color=#ffd966]Merge/Split Cooldown (Hours)[/color] - 0 to 168, default [color=#93c47d]24[/color]
-[color=#ffd966]Max Item Value[/color] - 1000 to 100000, default [color=#93c47d]3750[/color]
-[color=#ffd966]Ignore Party Size Speed Penalty[/color] - default [color=#6aa84f]on[/color]
-[color=#6fa8dc]Technical settings[/color]
-[color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
+   The headings [color=#ffd966]Allow Pillaging[/color], [color=#ffd966]Enable Militia Training[/color], [color=#ffd966]Random Banners[/color], [color=#ffd966]Militia Map Markers[/color] and [color=#ffd966]Village Raid Notices[/color] under "Features" are also the names of settings, and all of them are [color=#6aa84f]on[/color] by default. These are the others:
 
-[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
-[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]BanditMilitiasRedux[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
-[color=#6fa8dc]Updating:[/color] "Enable Chat Logging" and "Enable File Logging" were replaced by [color=#ffd966]Logging for debugging[/color]. Your other MCM settings are kept.
+[color=#6fa8dc]Spawning & Formation[/color]
+[color=#ffd966]   Bandit Hero Pool Cap (per clan)[/color] - 1 to 20, default [color=#93c47d]4[/color] (how many militia leaders each bandit clan can have)
+[color=#ffd966]   Minimum Size to Merge[/color] - 1 to 100, default [color=#93c47d]15[/color] (smaller bandit parties do not merge)
+[color=#ffd966]   Daily Split Chance %[/color] - 0 to 100, default [color=#93c47d]5[/color] (only for large militias)
+
+[color=#6fa8dc]Training & Growth[/color]
+[color=#ffd966]   Use Bandit-Only Troop Trees[/color] - default [color=#e06666]off[/color] (on: militias train only bandit troops, never regular soldiers)
+[color=#ffd966]   Daily Training Chance[/color] - 0 to 100, default [color=#93c47d]10[/color]
+[color=#ffd966]   Militia XP Boost[/color] - Off / Normal / Hard / Hardest, default [color=#93c47d]Normal[/color]
+[color=#ffd966]   Upgrade % of Troops per Training[/color] - 0 to 100, default [color=#93c47d]25[/color]
+[color=#ffd966]   Max Troop Tier from Training[/color] - 1 to 6, default [color=#93c47d]4[/color]
+[color=#ffd966]   Growth Chance Percent[/color] - 0 to 100, default [color=#93c47d]50[/color] (chance per day to gain new men)
+[color=#ffd966]   Growth Percent[/color] - 0 to 100, default [color=#93c47d]1[/color] (how much a militia grows on such a day)
+[color=#ffd966]   Militia Hero XP Multiplier[/color] - 1 to 5, default [color=#93c47d]1.5[/color] (all skill XP militia heroes gain in the game, needs "Enable Militia Training")
+[color=#ffd966]   Militia Leader XP per Win[/color] - 0 to 1000, default [color=#93c47d]200[/color] (more against stronger enemies, needs "Enable Militia Training")
+
+[color=#6fa8dc]Global Power[/color]
+[color=#ffd966]   Global Power[/color] - 1 to 100, default [color=#93c47d]20[/color] (how strong all militias together can get, as % of all other parties led by a lord or another hero)
+[color=#ffd966]   Bandit Hero Gold Reward[/color] - Low / Normal / Rich / Richest, default [color=#93c47d]Normal[/color] (how much gold a leader carries)
+
+[color=#6fa8dc]Behavior & AI[/color]
+[color=#ffd966]   Max Stronger Target %[/color] - 0 to 100, default [color=#93c47d]0[/color] (how much stronger a party can be and still be attacked, 100 = no limit)
+[color=#ffd966]   Ignore Weaker Parties[/color] - 0 to 100, default [color=#93c47d]50[/color] (parties weaker by more than this % are ignored, 100 = none)
+[color=#ffd966]   Ignore Villagers/Caravans[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Honor XP per Executed BM Leader[/color] - 0 to 1000, default [color=#93c47d]0[/color] (0 = off)
+[color=#ffd966]   Pillaging Chance[/color] - 0 to 100, default [color=#93c47d]1[/color] (rolled every hour for every militia, keep it low)
+[color=#ffd966]   Raid Cap Scale %[/color] - 10 to 500, default [color=#93c47d]100[/color] (100 = one raid at a time for every 10 villages in the world)
+
+[color=#6fa8dc]Appearance & Customization[/color]
+[color=#ffd966]   Bandit Militia[/color] - party name, default [color=#93c47d]Bandit Militia[/color]
+[color=#ffd966]   Leaderless Bandit Militia[/color] - party name without a leader, default [color=#93c47d]Leaderless Bandit Militia[/color]
+[color=#ffd966]   Female Leader Chance %[/color] - 0 to 100, default [color=#93c47d]25[/color]
+[color=#ffd966]   Check Voice Gender[/color] - default [color=#6aa84f]on[/color] (female leaders don't speak with a male voice)
+
+[color=#6fa8dc]UI & Notifications[/color]
+[color=#ffd966]   Skip Encounter Conversations[/color] - default [color=#e06666]off[/color] (on: no talk before a fight, so you cannot bribe them)
+[color=#ffd966]   Remove prisoner messages[/color] - default [color=#6aa84f]on[/color] (hides messages about militia heroes being captured or released)
+[color=#ffd966]   Minimum BM Size To Track[/color] - 0 to 500, default [color=#93c47d]50[/color] (smaller militias get no map marker)
+
+[color=#6fa8dc]Advanced[/color]
+[color=#ffd966]   Merge/Split Cooldown (Hours)[/color] - 0 to 168, default [color=#93c47d]24[/color]
+[color=#ffd966]   Max Item Value[/color] - 1000 to 100000, default [color=#93c47d]3750[/color] (highest price for each piece of a leader's equipment)
+[color=#ffd966]   Ignore Party Size Speed Penalty[/color] - default [color=#6aa84f]on[/color]
+
+[color=#6fa8dc]Technical settings[/color]
+[color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]BanditMilitiasRedux[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+[color=#6fa8dc]   Updating:[/color] "Enable Chat Logging" and "Enable File Logging" were replaced by [color=#ffd966]Logging for debugging[/color]. Your other MCM settings are kept.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
-[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+[color=#93c47d]   1.5.7[/color], [color=#93c47d]1.4.8[/color] in the same download. The mod picks the right files for your game by itself.
 
 [color=#ffff00][size=4]Compatibility[/size][/color]
-Can be added [color=#93c47d]anytime[/color]. To remove it, press [color=#f1c232]Ctrl+Alt+N[/color] on the campaign map and confirm to clear all mod data, then save, exit and disable the mod.
-[color=#e06666]Adds[/color] data to save game files.
-Uses Harmony patches for bandit AI, map visuals, prisoners and the encyclopedia; everything else uses campaign events.
-If it loads after Calradia Expanded Kingdoms, [color=#ffd966]Random Banners[/color] is turned off automatically.
-Works with: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]Adjustable Bandits (War Sails)[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10304]Jomsborg Pirates For Warsails DLC[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2969]Fourberie (Cunning)[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3242]Serve as Soldier[/url] (1.4.7 or newer: its bait-run bandit party is left alone).
-[color=#e06666]Possibly not compatible with: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4177]Bandit_Nation[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2907]Realm of Thrones[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8417]Shokuho[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2304]The Original Player Switcher[/url] (Bandit Militia parties are [color=#e06666]not meant to be controlled[/color]).
+   Can be added [color=#93c47d]anytime[/color].
+   To remove it, press [color=#f1c232]Ctrl+Alt+N[/color] on the campaign map and confirm to clear all mod data, then save, exit and disable the mod.
+[color=#e06666]   Adds[/color] data to save game files.
+   Uses Harmony patches, mostly for bandit AI, map visuals, prisoners and the encyclopedia; the rest uses campaign events.
+   If it loads after Calradia Expanded Kingdoms, [color=#ffd966]Random Banners[/color] is turned off automatically.
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]Adjustable Bandits (War Sails)[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10304]Jomsborg Pirates For Warsails DLC[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2969]Fourberie (Cunning)[/url].
+   Works with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3242]Serve as Soldier[/url] (its version 1.4.7 or newer): the bandit party it uses for bait runs is left alone.
+[color=#e06666]   Possibly not compatible with: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/4177]Bandit_Nation[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2907]Realm of Thrones[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8417]Shokuho[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2304]The Original Player Switcher[/url] (Bandit Militia parties are [color=#e06666]not meant to be controlled[/color]).
 
 [color=#ffff00][size=4]Requirements[/size][/color]
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
-[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[color=#6aa84f]   Optional: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], for changing the settings in game.
 
 [color=#ffff00][size=4]Installation[/size][/color]
-Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
-Advisable to use [color=#ffd966]7zip[/color] to extract archive.
-Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
-Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it. Load it near the end of the load order.
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] (if you use it) must be above it. Load it near the end of the load order.
 
 [color=#ffff00][size=4]Found a problem?[/size][/color]
-Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
-Console commands that help: [color=#f1c232]bmr.stats[/color] (militia counts and power), [color=#f1c232]bmr.heroes[/color] (every militia hero), [color=#f1c232]bmr.orphans[/color] (bandit heroes stuck outside militias), [color=#f1c232]bmr.fix_orphans[/color] (puts them back into the leader pool), [color=#f1c232]bmr.settings[/color] (every mod setting, changed ones marked).
-Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]BanditMilitiasRedux[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+   Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]BanditMilitiasRedux[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+
+[color=#6fa8dc][size=3]Console commands that help[/size][/color]
+[color=#f1c232]   bmr.stats[/color] - militia counts and power.
+[color=#f1c232]   bmr.settings[/color] - every mod setting, changed ones marked.
+[color=#f1c232]   bmr.heroes[/color] - every militia hero.
+[color=#f1c232]   bmr.orphans[/color] - bandit heroes stuck outside militias.
+[color=#f1c232]   bmr.fix_orphans[/color] - puts them back into the leader pool.
 
 [color=#a4c2f4]General Credits:[/color]
-[url=https://www.nexusmods.com/mountandblade2bannerlord/users/3261668]johnrambo42[/url] for the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/1768]Bandit Militias[/url] mod.
-[url=https://www.nexusmods.com/mountandblade2bannerlord/users/2416904]JungleDruid[/url] for [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7649]Bandit Militias Updated[/url] and the permission to revise it.
-[url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
-[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
-[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
-Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+   Thanks to [color=#ffff00][url=https://www.nexusmods.com/mountandblade2bannerlord/users/3261668]johnrambo42[/url][/color] for creating the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/1768]Bandit Militias[/url] mod.
+   Thanks to [color=#ffff00][url=https://www.nexusmods.com/mountandblade2bannerlord/users/2416904]JungleDruid[/url][/color] for [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7649]Bandit Militias Updated[/url] and the permission to revise it.
+   Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
+   Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
 [color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/BanditMilitiasRedux]https://github.com/tadastalalas/BanditMilitiasRedux[/url]
 [color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]

@@ -30,7 +30,7 @@ internal class MobilePartyVisualAddCharacterToPartyIconPatch
 }
 
 #if LOWER_THAN_1_5
-// v1.4.7 / v1.4.8 only. v1.5.7 uses MobilePartyVisualHelperPatch (the bannerKey parameter is gone).
+// v1.4.8 only. v1.5.7 uses MobilePartyVisualHelperPatch (the bannerKey parameter is gone).
 // BMR-FEATURE: Militia banners on the map icon | gate: setting:RandomBanners | Prefix: the banner key is an input of the vanilla method
 [HarmonyPatch(typeof(MobilePartyVisual), "AddCharacterToPartyIcon")]
 internal class MobilePartyVisualAddCharacterToPartyIconBannerPatch
