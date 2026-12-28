@@ -102,7 +102,10 @@ internal static class Helper
         DestroyPartyAction.Apply(null, mobileParty);
     }
 
-    // Called on the hourly tick and before a save (the list is not saved), never from inside a battle's end.
+    // Called on every map tick and before a save (the list is not saved), never from inside a battle's end.
+    // Not less often: vanilla (RaidEventComponent.OnFinalize) sends a beaten raider straight back to the village,
+    // and the map tick is the last chance to remove it before it starts the next raid.
+    // Hot path: the list is nearly always empty.
     internal static void DrainDeferredTrashParties()
     {
         for (int i = DeferredTrashParties.Count - 1; i >= 0; i--)

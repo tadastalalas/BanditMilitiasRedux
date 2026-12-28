@@ -28,7 +28,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
         CampaignEvents.MobilePartyDestroyed.AddNonSerializedListener(this, OnMobilePartyDestroyed);
         CampaignEvents.DailyTickPartyEvent.AddNonSerializedListener(this, OnDailyTickPartyEvent);
         CampaignEvents.TickPartialHourlyAiEvent.AddNonSerializedListener(this, OnTickPartialHourlyAiEvent);
-        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, DrainDeferredTrashParties);
+        CampaignEvents.TickEvent.AddNonSerializedListener(this, _ => DrainDeferredTrashParties());
         CampaignEvents.OnBeforeSaveEvent.AddNonSerializedListener(this, DrainDeferredTrashParties);
         CampaignEvents.MobilePartyCreated.AddNonSerializedListener(this, OnMobilePartyCreated);
         CampaignEvents.VillageStateChanged.AddNonSerializedListener(this, OnVillageStateChanged);

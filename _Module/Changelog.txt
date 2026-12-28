@@ -1,3 +1,8 @@
+BMR v1.5.7.6 :
+
+- Fixed a Bandit Militia that was beaten while raiding a village starting the same raid again and again, which filled the chat with raid messages and froze the game.
+- Fixed defeated Bandit Militias staying visible on the map for up to one in-game hour. They disappear right after the battle again.
+
 BMR v1.5.7.5 :
 
 - Fixed Bandit Militia leaders killed in battle showing up alive afterwards to be captured or executed. They now stay dead. You still get the bounty.

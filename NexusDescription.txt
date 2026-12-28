@@ -4,13 +4,7 @@
 
 [color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8.[/size][/color]
 
-[img]https://i.ibb.co/tP8C5W11/Nexus-Desc.jpg[/img]
-
-[img]https://i.ibb.co/tpZDYhSZ/Nexus-Desc-Merge.jpg[/img]
-
-[img]https://i.ibb.co/YTW0qjj7/Nexus-Desc-Raiding-Village.jpg[/img]
-
-[img]https://i.ibb.co/tp5RyzB2/Nexus-Desc2.jpg[/img][/center]
+[img]https://i.ibb.co/TyvJ3Sm/Nexus-Desc.jpg[/img][/center]
 
 [color=#ffff00][size=4]Why this mod exists[/size][/color]
    In the unmodded game, bandits are everywhere on the map, but nearly all of them stay small, nameless groups.
@@ -33,10 +27,9 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony. With War Sails, militias stay on land.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only mods that also [color=#e06666]change bandits or replace the whole world[/color] may get in its way, see "Compatibility" below. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.7.5 (since v1.5.7.4)[/size][/color]
-[color=#ffd966]   Militia leaders killed in battle now stay dead, instead of showing up afterwards to be captured or executed. You still get the bounty.[/color]
-[color=#93c47d]   Militia leaders no longer appear as children aged 0 when Birth and Death is disabled. Leaders already affected become adults when you load your save.[/color]
-[color=#ffd966]   Fixed a crash on the campaign map that could happen some time after a militia had fled from a battle.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.6 (since v1.5.7.5)[/size][/color]
+[color=#ffd966]   Fixed a militia that was beaten while raiding a village starting the same raid again and again, which filled the chat with messages and froze the game.[/color]
+[color=#93c47d]   Defeated militias disappear from the map right after the battle again.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Everything here is active from the start. Training, raids, banners, map markers and raid messages can be turned off in the settings.
