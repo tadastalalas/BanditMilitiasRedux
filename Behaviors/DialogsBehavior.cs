@@ -138,16 +138,9 @@ public sealed class DialogsBehavior : CampaignBehaviorBase
             return;
 
         Action executeHero = () => KillCharacterAction.ApplyByExecution(hero, Hero.MainHero, true, isForced: true);
-#if LOWER_THAN_1_5
-        MBInformationManager.ShowSceneNotification(
-            HeroExecutionSceneNotificationData.CreateForInformingPlayer(
-                Hero.MainHero, hero, SceneNotificationData.RelevantContextType.Any, executeHero));
-#else
-        // v1.5.7: CreateForInformingPlayer takes the execution date as a new third parameter.
         MBInformationManager.ShowSceneNotification(
             HeroExecutionSceneNotificationData.CreateForInformingPlayer(
                 Hero.MainHero, hero, CampaignTime.Now, SceneNotificationData.RelevantContextType.Any, executeHero));
-#endif
     }
 
     private static bool bmr_prisoner_pretalk_on_condition() => Hero.OneToOneConversationHero is { IsPrisoner: true } hero && hero.IsBanditMilitiaHero();

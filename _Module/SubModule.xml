@@ -20,12 +20,10 @@
   </DependedModuleMetadatas>
   <SubModules>
     <SubModule>
-      <Name value="Bannerlord Module Loader" />
-      <DLLName value="Bannerlord.ModuleLoader.$moduleid$.dll" />
-      <SubModuleClassType value="Bannerlord.ModuleLoader.$moduleid$" />
-      <Tags>
-        <Tag key="LoaderFilter" value="$moduleid$.*.dll" />
-      </Tags>
+      <Name value="$modulename$" />
+      <DLLName value="$moduleid$.dll" />
+      <SubModuleClassType value="BanditMilitiasRedux.SubModule" />
+      <Tags />
     </SubModule>
   </SubModules>
 </Module>

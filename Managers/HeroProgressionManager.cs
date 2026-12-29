@@ -59,7 +59,7 @@ internal static class HeroProgressionManager
             TryAddAttributePoint(leader);
     }
 
-    private static List<SkillObject> GetWeaponSkillsStrongestFirst(Hero hero)
+    internal static List<SkillObject> GetWeaponSkillsStrongestFirst(Hero hero)
     {
         List<SkillObject> skills = [];
         foreach (EquipmentIndex slot in WeaponSlots)

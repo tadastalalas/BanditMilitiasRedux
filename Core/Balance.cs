@@ -71,7 +71,10 @@ internal static class Balance
     internal const int TemplateDefaultWeight = 100;
     internal const int NameGenerationMaxAttempts = 200;
     internal const float LeaderPowerVariationMax = 20f; // Slight power variation added on creation (0 to this).
-    internal const int LeaderStartingLeadershipXp = 150;
+    // Starting ranks of new leaders: common, veteran, feared. The chances add up to 100.
+    internal static readonly int[] LeaderRankChances = [60, 30, 10];
+    internal static readonly int[] LeaderRankSkillMin = [80, 130, 180];
+    internal static readonly int[] LeaderRankSkillMax = [120, 170, 230];
     internal const int RepairedLeaderAgeSpread = 30; // Repaired leaders are 18 to 18 + this, like vanilla's new heroes.
     internal const int StartingGrainMin = 15;
     internal const int StartingGrainMax = 30;

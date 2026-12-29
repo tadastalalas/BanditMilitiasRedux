@@ -1,4 +1,3 @@
-#if !LOWER_THAN_1_5
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -12,7 +11,6 @@ using TaleWorlds.Core;
 
 namespace BanditMilitiasRedux.Patches;
 
-// v1.5.7 only: replaces MobilePartyVisualAddCharacterToPartyIconBannerPatch (1.4.x), whose bannerKey parameter no longer exists.
 // The map icon banner now comes from party.LeaderHero.ClanBanner.BannerCode inside GetHumanAgentPartyVisual.
 // BMR-FEATURE: Militia banners on the map icon | gate: setting:RandomBanners | Transpiler: the banner code is a local of the vanilla method, no argument or result to change
 [HarmonyPatch(typeof(SandBoxViewHelpers.MobilePartyVisualHelper), "GetHumanAgentPartyVisual")]
@@ -47,4 +45,3 @@ internal class MobilePartyVisualHelperPatch
         return component?.BannerKey ?? bannerCode;
     }
 }
-#endif

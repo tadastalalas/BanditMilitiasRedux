@@ -6,7 +6,7 @@ namespace BanditMilitiasRedux.Core;
 internal static class ModInfo
 {
     internal const string ModuleId = "BanditMilitiasRedux";
-    // Never equal to ModuleId: Bannerlord.ModuleLoader patches under the ModuleId, and UnpatchAll(HarmonyId) must not remove those patches.
+    // UnpatchAll(HarmonyId) runs at the end of every game: no other code may patch under this id.
     internal const string HarmonyId = ModuleId + ".Harmony";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";

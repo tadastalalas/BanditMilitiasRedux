@@ -1,12 +1,14 @@
+using System;
 using BanditMilitiasRedux.Core;
+using BanditMilitiasRedux.Data;
 using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 using MCM.Common;
 
-namespace BanditMilitiasRedux.Data;
+namespace BanditMilitiasRedux.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into BanditMilitiasRedux.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 // Property names and types are released (MCM saves values by them): never rename or retype.
 internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
@@ -15,9 +17,7 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     private const string SaveFormat = "json2";
     private const string HeroXpMultiplierFormat = "0.0";
 
-    internal delegate void OnSettingsChangedDelegate();
-
-    internal static event OnSettingsChangedDelegate? OnSettingsChanged;
+    internal static event Action? OnSettingsChanged;
 
     public override string Id => SettingsId;
 

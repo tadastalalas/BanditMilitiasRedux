@@ -41,10 +41,8 @@ internal static class Helper
 
     private static readonly MethodInfo CreateRandomBannerInternal = AccessTools.Method("TaleWorlds.Core.Banner:CreateRandomBannerInternal");
 
-#if !LOWER_THAN_1_5
-    // v1.5.7: the second parameter became the private enum Banner.BannerIconOrientation (None = -1).
+    // The second parameter is the private enum Banner.BannerIconOrientation (None = -1).
     private static readonly object RandomBannerOrientation = Enum.ToObject(CreateRandomBannerInternal.GetParameters()[1].ParameterType, -1);
-#endif
 
     // Null when there is neither a hideout home nor any land hideout on the map: the caller skips the merge.
     internal static Settlement? BestSettlementForMerge(MobileParty mergeInitiatorParty, MobileParty mergeTargetParty)
@@ -184,13 +182,8 @@ internal static class Helper
             .WhereQ(m => m.IsBanditMilitiaParty()).ToListQ();
         if (parties.Count > 0)
         {
-#if LOWER_THAN_1_5
-            Traverse.Create(Campaign.Current.CampaignObjectManager).Field<List<MobileParty>>("_partiesWithoutPartyComponent").Value =
-                Traverse.Create(Campaign.Current.CampaignObjectManager).Field<List<MobileParty>>("_partiesWithoutPartyComponent").Value.Except(parties).ToListQ();
-#else
-            // v1.5.7: the field is an MBList, so a plain List cannot be assigned to it; remove the parties in place instead.
+            // The field is an MBList, so a plain List cannot be assigned to it: the parties are removed in place.
             Traverse.Create(Campaign.Current.CampaignObjectManager).Field<List<MobileParty>>("_partiesWithoutPartyComponent").Value.RemoveAll(parties.Contains);
-#endif
             foreach (MobileParty mobileParty in parties)
             {
                 try
@@ -396,11 +389,7 @@ internal static class Helper
         for (int i = 0; i < Balance.BannerCacheSize; i++)
         {
             args[0] = MBRandom.RandomInt(0, int.MaxValue);
-#if LOWER_THAN_1_5
-            args[1] = -1;
-#else
             args[1] = RandomBannerOrientation;
-#endif
             if (CreateRandomBannerInternal.Invoke(null, args) is Banner banner)
                 Banners.Add(banner);
         }

@@ -1,3 +1,16 @@
+BMR v1.5.7.7 :
+
+- This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+- Added personalities for Bandit Militia leaders, for example cruel and impulsive or devious and closefisted. Leaders already in your save get one, too.
+- Changed the pose and face of Bandit Militia leaders: they now look menacing in the encyclopedia instead of shy, and hostile when you talk to them.
+- Changed the skills of new Bandit Militia leaders: they are now good with the weapons they carry and come in three ranks.
+   Common: main skills of about 80 to 120 (6 in 10 leaders).
+   Veteran: about 130 to 170 (3 in 10).
+   Feared: about 180 to 230 (1 in 10).
+   Leaders already in your save keep their skills.
+- Fixed Bandit Militia leaders often having the wrong culture, for example a Looter leading Steppe Bandits, and the same kind of leader coming back again and again. Only new leaders are affected.
+- Fixed Bandit Militia leaders always being male, whatever "Female Leader Chance %" was set to. Leaders already in your save stay as they are, new ones follow the setting.
+
 BMR v1.5.7.6 :
 
 - Fixed a Bandit Militia that was beaten while raiding a village starting the same raid again and again, which filled the chat with raid messages and froze the game.

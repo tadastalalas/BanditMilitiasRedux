@@ -38,6 +38,7 @@ public class MilitiaBehavior : CampaignBehaviorBase
     private static void OnSessionLaunched()
     {
         BanditHeroCreator.RepairUnderageHeroes();
+        LeaderPersonalityService.ApplyToAll();
         LeaderlessLog.CheckAll(LeaderlessLog.LoadCheck);
     }
 

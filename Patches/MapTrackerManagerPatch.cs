@@ -1,5 +1,3 @@
-#if !LOWER_THAN_1_5
-// v1.5.7 only: replaces MapTrackerProviderPatch (1.4.x); MapTrackerManager now decides which parties get a tracker.
 using BanditMilitiasRedux.Managers;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
@@ -17,4 +15,3 @@ internal class MapTrackerManagerPatch
             __result = true;
     }
 }
-#endif

@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using BanditMilitiasRedux.Behaviors;
@@ -35,6 +36,7 @@ internal static class BanditHeroCreator
         {
             if (!AllAliveBanditMilitiaHeroes.Contains(reusedBanditHero))
                 AllAliveBanditMilitiaHeroes.Add(reusedBanditHero);
+            LeaderPersonalityService.Apply(reusedBanditHero);
             BmrCounters.HeroesReused++;
             return reusedBanditHero;
         }
@@ -57,6 +59,8 @@ internal static class BanditHeroCreator
         NotorietyBehavior.Instance?.EnsureTracked(newBanditHero);
         EquipmentHelper.AssignHeroEquipmentFromEquipment(newBanditHero, EquipmentPool.GetRandomEquipmentSet());
         TrainBanditLeader(newBanditHero);
+        LeaderSkillService.GiveStartingSkills(newBanditHero);
+        LeaderPersonalityService.Apply(newBanditHero);
         AllAliveBanditMilitiaHeroes.Add(newBanditHero);
         BmrCounters.HeroesCreated++;
         return newBanditHero;
@@ -64,8 +68,14 @@ internal static class BanditHeroCreator
 
     private static Hero? CreateSpecialHeroFromATemplate(Settlement bornSettlement, Clan heroClan)
     {
-        CharacterObject? template = SelectWeightedTemplate(bornSettlement);
-        return template is null ? null : HeroCreator.CreateSpecialHero(template, bornSettlement, heroClan);
+        CharacterObject? template = SelectWeightedTemplate(heroClan);
+        if (template is null)
+            return null;
+
+        Hero hero = HeroCreator.CreateSpecialHero(template, bornSettlement, heroClan);
+        // Every vanilla bandit template is male, so the gender is set on the hero. The caller makes the name and face after this.
+        hero.IsFemale = PickGender();
+        return hero;
     }
 
     // Saves from before v1.5.7.5 can hold militia heroes of age 0 (seen with the campaign option Birth & Death off).
@@ -84,29 +94,23 @@ internal static class BanditHeroCreator
         }
     }
 
-    private static CharacterObject? SelectWeightedTemplate(Settlement bornSettlement)
+    // A template of the clan's own culture; a clan of another mod without one gets any bandit template.
+    private static CharacterObject? SelectWeightedTemplate(Clan heroClan)
     {
-        bool isFemale = PickGender();
-        int maxWeight = (from characterObject in HeroTemplates where IsUsableCulture(characterObject)
-            select TemplateWeight(characterObject)).Sum();
+        List<CharacterObject> templates = HeroTemplates.Where(c => c.Culture is not null && c.Culture == heroClan.Culture).ToList();
+        if (templates.Count == 0)
+            templates = HeroTemplates.Where(c => c.Culture is not null).ToList();
+        if (templates.Count == 0)
+            return null;
 
-        int remaining = bornSettlement.RandomInt(1, maxWeight + 1);
-
-        foreach (CharacterObject characterObject in HeroTemplates)
+        int remaining = MBRandom.RandomInt(templates.Sum(TemplateWeight));
+        foreach (CharacterObject template in templates)
         {
-            if (!IsUsableCulture(characterObject))
-                continue;
-
-            remaining -= TemplateWeight(characterObject);
-
+            remaining -= TemplateWeight(template);
             if (remaining < 0)
-                return characterObject;
+                return template;
         }
-        return HeroTemplates.FirstOrDefault(IsUsableCulture)
-               ?? HeroTemplates.FirstOrDefault(c => c.Culture is not null);
-
-        bool IsUsableCulture(CharacterObject characterObject)
-            => (characterObject.Culture is not null) && characterObject.IsFemale == isFemale;
+        return templates[0];
     }
 
     private static int TemplateWeight(CharacterObject characterObject)
@@ -152,7 +156,7 @@ internal static class BanditHeroCreator
         if (!ModSettings.CanTrain)
             return;
 
+        // Before the starting skills: the game then does not pick the alternative of this perk as well.
         newBanditHero.HeroDeveloper.AddPerk(DefaultPerks.Leadership.VeteransRespect);
-        HeroProgressionManager.AddUnscaledSkillXp(newBanditHero, DefaultSkills.Leadership, Balance.LeaderStartingLeadershipXp);
     }
 }

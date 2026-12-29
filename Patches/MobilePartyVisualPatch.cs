@@ -1,5 +1,4 @@
 using BanditMilitiasRedux.Core;
-using BanditMilitiasRedux.Data;
 using BanditMilitiasRedux.Diagnostics;
 using HarmonyLib;
 using SandBox.View.Map.Visuals;
@@ -28,22 +27,3 @@ internal class MobilePartyVisualAddCharacterToPartyIconPatch
             $"mountItem={mount.Item?.StringId ?? "null"}");
     }
 }
-
-#if LOWER_THAN_1_5
-// v1.4.8 only. v1.5.7 uses MobilePartyVisualHelperPatch (the bannerKey parameter is gone).
-// BMR-FEATURE: Militia banners on the map icon | gate: setting:RandomBanners | Prefix: the banner key is an input of the vanilla method
-[HarmonyPatch(typeof(MobilePartyVisual), "AddCharacterToPartyIcon")]
-internal class MobilePartyVisualAddCharacterToPartyIconBannerPatch
-{
-    internal static void Prefix(CharacterObject characterObject, ref string bannerKey)
-    {
-        if (!ModSettings.RandomBanners || characterObject?.HeroObject?.PartyBelongedTo?.IsBanditMilitiaParty() != true)
-            return;
-
-        BanditMilitiaPartyComponent? component = characterObject.HeroObject.PartyBelongedTo.PartyComponent as BanditMilitiaPartyComponent;
-
-        if (component?.BannerKey is not null)
-            bannerKey = component.BannerKey;
-    }
-}
-#endif

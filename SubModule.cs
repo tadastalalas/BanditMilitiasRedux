@@ -31,6 +31,12 @@ public class SubModule : MBSubModuleBase
     // The game the patches were applied for; null while nothing is patched.
     private static Game? _patchedGame;
 
+    protected override void OnSubModuleLoad()
+    {
+        base.OnSubModuleLoad();
+        McmBridge.Load();
+    }
+
     // Ctrl+Alt+N on the campaign map: asks, then removes every militia, militia hero and militia map event (uninstall helper).
     protected override void OnApplicationTick(float dt)
     {
@@ -107,7 +113,7 @@ public class SubModule : MBSubModuleBase
     }
 
     // Only the game the patches belong to removes them (an older game may end after a newer one started).
-    // UnpatchAll with our own HarmonyId only: the module loader's patches carry the ModuleId and must stay.
+    // UnpatchAll with our own HarmonyId only: the patches of other mods must stay.
     private static void RemovePatches(Game game)
     {
         if (_patchedGame != game)
@@ -143,7 +149,6 @@ public class SubModule : MBSubModuleBase
         ReusableHeroesBehavior.Reset();
         BmrCounters.Reset();
         ClearGlobals();
-        MilitiaTrackerManager.Reset();
         BanditMilitiaManager.ResetUpgraderBehavior();
         ModSettings.Changed -= OnSettingsChanged;
         IsGlobalModStateInitialized = false;
