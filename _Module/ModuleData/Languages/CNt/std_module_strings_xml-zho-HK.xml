@@ -126,7 +126,7 @@
 		<string id="BMGenderSlider" text="女性首領機率%"/>
 		<string id="BMGenderSliderDesc" text="強盜兵團首領為女性的機率。0 = 全為男性，100 = 全為女性。"/>
 		<string id="BMGoldRewardDesc" text="玩家擊敗強盜兵團英雄時獲得的第納爾數量。" />
-		<string id="BMREncDefected" text="{LEADER.FIRSTNAME}曾率領一群亡命之徒，以{OLD_CLAN}之名四處劫掠。如今{?LEADER.GENDER}她{?}他，轉而把手中的劍賣給出得起價錢的人。" />
+		<string id="BMREncDefected" text="{LEADER.FIRSTNAME}曾率領一群亡命之徒，以{OLD_CLAN}之名四處劫掠。如今{?LEADER.GENDER}她{?}他{\?}已告別那段日子，轉而把手中的劍賣給出得起價錢的人。" />
 		<string id="BMRPrisonerPretalk" text="你還想從我這裡得到什麼？" />
 		<string id="BMRPrisonerExecuteCancel" text="再想想……還是改天吧。" />
 		<string id="BMR_udVrtbS" text="技術設定" />

@@ -126,7 +126,7 @@
 		<string id="BMGenderSlider" text="女性リーダー出現率 %"/>
 		<string id="BMGenderSliderDesc" text="盗賊民兵のリーダーが女性になる確率。0 = 全員男性、100 = 全員女性。"/>
 		<string id="BMGoldRewardDesc" text="盗賊民兵の英雄を倒したときにプレイヤーが受け取る金の量。" />
-		<string id="BMREncDefected" text="{LEADER.FIRSTNAME}はかつて{OLD_CLAN}の名の下に略奪を行う無法者集団を率いていました。今では{?LEADER.GENDER}彼女{?}彼、金を払う者なら誰にでも剣を売っています。" />
+		<string id="BMREncDefected" text="{LEADER.FIRSTNAME}はかつて{OLD_CLAN}の名の下に略奪を行う無法者集団を率いていました。今では{?LEADER.GENDER}彼女{?}彼{\?}はその生活に背を向け、金を払う者なら誰にでも剣を売っています。" />
 		<string id="BMRPrisonerPretalk" text="まだ何か用か？" />
 		<string id="BMRPrisonerExecuteCancel" text="やはり……今日はやめておこう。" />
 		<string id="BMR_udVrtbS" text="技術設定" />

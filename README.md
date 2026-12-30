@@ -5,7 +5,7 @@ A mod for Mount & Blade II: Bannerlord. Bandit parties that meet on the map join
 The idea and the original code are by johnrambo42 ([Bandit Militias](https://www.nexusmods.com/mountandblade2bannerlord/mods/1768)), later updated by JungleDruid ([Bandit Militias Updated](https://www.nexusmods.com/mountandblade2bannerlord/mods/7649)). This is a revised version, with permission.
 
 - **Download:** [Nexus Mods](https://www.nexusmods.com/mountandblade2bannerlord/mods/9064)
-- **Game version:** 1.5.7 (last version for 1.4.8: tag `last-1.4.8`)
+- **Game version:** 1.5.8 (last version for 1.4.8: tag `last-1.4.8`)
 - **Required:** [Harmony](https://www.nexusmods.com/mountandblade2bannerlord/mods/2006)
 - **Optional:** [Mod Configuration Menu](https://www.nexusmods.com/mountandblade2bannerlord/mods/612), for changing the settings in game
 
@@ -15,7 +15,7 @@ All features, with their settings and source files, are listed in [FEATURES.md](
 
 ## Building
 
-Create a file named `supported-game-versions.txt` one folder above this one, with a single line: `v1.5.7`. Then run:
+Create a file named `supported-game-versions.txt` one folder above this one, with a single line: `v1.5.8`. Then run:
 
 ```
 dotnet build BanditMilitiasRedux.csproj -c Release
