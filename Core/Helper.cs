@@ -101,8 +101,8 @@ internal static class Helper
     }
 
     // Called on every map tick and before a save (the list is not saved), never from inside a battle's end.
-    // Not less often: vanilla (RaidEventComponent.OnFinalize) sends a beaten raider straight back to the village,
-    // and the map tick is the last chance to remove it before it starts the next raid.
+    // Vanilla (RaidEventComponent.OnFinalize) sends a beaten raider straight back to the village and would start the next raid
+    // in the same frame, before this runs: EncounterManagerStartSettlementEncounterPatch stops that.
     // Hot path: the list is nearly always empty.
     internal static void DrainDeferredTrashParties()
     {

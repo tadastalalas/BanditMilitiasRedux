@@ -5,6 +5,7 @@ using BanditMilitiasRedux.Data;
 using BanditMilitiasRedux.Diagnostics;
 using BanditMilitiasRedux.Managers;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -79,13 +80,14 @@ public class MilitiaBehavior : CampaignBehaviorBase
             raider.SetMoveModeHold();
         }
 
-        if (!ModSettings.ShowRaids)
+        // Vanilla also fires this event when the raiders lost, and when they only beat the defenders and come back to loot.
+        // It marks a looted village before the event (RaidEventComponent.OnBeforeMapEventFinalize).
+        Settlement? raidedSettlement = eventComponent.MapEventSettlement;
+        if (!ModSettings.ShowRaids || raidedSettlement?.Village?.VillageState != Village.VillageStates.Looted)
             return;
 
-        Settlement? raidedSettlement = eventComponent.MapEventSettlement;
-        Vec2 anchorPos = raidedSettlement?.GatePosition.ToVec2() ?? party.Position.ToVec2();
-        string townName = FindNearestTown(anchorPos)?.Name?.ToString() ?? Texts.UnknownTown.ToString();
-        InformationManager.DisplayMessage(new InformationMessage(Texts.VillageRaided(raidedSettlement?.Name?.ToString() ?? string.Empty, party.Name, townName).ToString()));
+        string townName = FindNearestTown(raidedSettlement.GatePosition.ToVec2())?.Name?.ToString() ?? Texts.UnknownTown.ToString();
+        InformationManager.DisplayMessage(new InformationMessage(Texts.VillageRaided(raidedSettlement.Name?.ToString() ?? string.Empty, party.Name, townName).ToString()));
     }
 
     private static void OnVillageStateChanged(Village village, Village.VillageStates oldState, Village.VillageStates newState, MobileParty? raiderParty)
@@ -147,7 +149,21 @@ public class MilitiaBehavior : CampaignBehaviorBase
         if (!isMilitia && !BanditMilitiaManager.IsAvailableBanditParty(banditMilitiaParty))
             return;
 
-        if (banditMilitiaParty.MapEvent is not null || banditMilitiaParty.IsWaitingForRemoval())
+        if (banditMilitiaParty.IsWaitingForRemoval())
+            return;
+
+        // The list of militias waiting for removal is not saved, so one can be left over after loading. In a battle it is
+        // removed as soon as the battle is over.
+        if (banditMilitiaParty.IsRemnantOfDefeatedMilitia() && !banditMilitiaParty.IsUsedByAQuest()
+            && PlayerEncounter.EncounteredMobileParty != banditMilitiaParty)
+        {
+            if (BmrLog.IsDebugEnabled)
+                BmrLog.Debug($"BMR-REMNANT-REMOVED: {LeaderlessLog.PartyText(banditMilitiaParty)}");
+            TryTrashMobilePartySafelyReservingBanditLeader(banditMilitiaParty);
+            return;
+        }
+
+        if (banditMilitiaParty.MapEvent is not null)
             return;
 
         if (banditMilitiaParty.IsUsedByAQuest()) // Can bandit militia party be used by quests at all?

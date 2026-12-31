@@ -32,3 +32,10 @@ internal class EncounterManagerPatch
         return false;
     }
 }
+
+// BMR-FEATURE: A defeated militia starts no new raid before it is removed | gate: always | Prefix: vanilla sends a raider beaten by the villagers back to the village and starts the next raid in the same frame
+[HarmonyPatch(typeof(EncounterManager), nameof(EncounterManager.StartSettlementEncounter))]
+internal class EncounterManagerStartSettlementEncounterPatch
+{
+    internal static bool Prefix(MobileParty attackerParty) => attackerParty?.IsWaitingForRemoval() != true;
+}

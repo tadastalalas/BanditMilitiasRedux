@@ -145,7 +145,7 @@ internal static class LeaderlessLog
         return null;
     }
 
-    private static string PartyText(MobileParty party) =>
+    internal static string PartyText(MobileParty party) =>
         $"{party.Name} ({party.StringId}) active={party.IsActive}, men={party.MemberRoster.TotalManCount}, heroes={party.MemberRoster.TotalHeroes}, " +
         $"prisoners={party.PrisonRoster.TotalManCount}, inBattle={party.MapEvent is not null}, settlement={party.CurrentSettlement?.StringId ?? None}, " +
         $"pos={party.Position.ToVec2()}, behavior={party.DefaultBehavior}/{party.ShortTermBehavior}, clan={party.ActualClan?.StringId ?? None}, " +

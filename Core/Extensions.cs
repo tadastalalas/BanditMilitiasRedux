@@ -36,6 +36,14 @@ internal static class Extensions
     internal static bool IsWaitingForRemoval(this MobileParty mobileParty) =>
         Globals.DeferredTrashParties.Count > 0 && Globals.DeferredTrashParties.Contains(mobileParty);
 
+    // What is left of a defeated militia: no leader and no troops, only heroes. It can never grow or merge again. No normal militia
+    // looks like this: a leaderless one that still fights on has troops. The captor of the player stays until he is free.
+    internal static bool IsRemnantOfDefeatedMilitia(this MobileParty mobileParty) =>
+        mobileParty.IsBanditMilitiaParty()
+        && mobileParty.LeaderHero is null
+        && mobileParty.MemberRoster.TotalRegulars == 0
+        && !mobileParty.IsHoldingPlayerPrisoner();
+
     // Killed in a battle that is not cleaned up yet: IsAlive stays true until vanilla's MapEventSide.HandleMapEventEnd.
     internal static bool IsKilledInBattle(this Hero hero) =>
         hero is { IsAlive: true, DeathMark: KillCharacterAction.KillCharacterActionDetail.DiedInBattle };
