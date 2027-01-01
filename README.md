@@ -11,7 +11,7 @@ The idea and the original code are by johnrambo42 ([Bandit Militias](https://www
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/9064).
 
 ## Building
 
